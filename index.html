@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Consciência Humana: Anorexia, Bulimia e Diagnóstico</title>
+    <style>
+        /* =========================================================================
+           CONFIGURAÇÕES GERAIS E DESIGN RESPONSIVO (MOBILE-FIRST)
+           ========================================================================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #ffffff; /* Fundo base padrão */
+            color: #000000; /* Texto em preto absoluto */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 10px;
+            transition: background 0.3s ease;
+        }
+
+        /* Classe dinâmica para aplicar o Roxo Clarinho apenas no Lobby */
+        body.lobby-bg {
+            background: #f6f5ff; 
+        }
+
+        .wrapper {
+            width: 100%;
+            max-width: 1100px;
+            padding: 15px 5px;
+        }
+
+        /* ANIMAÇÃO DE TRANSIÇÃO ENTRE PÁGINAS */
+        .page {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out forwards;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ------------------------------------------------------------------------
+           TELA 1: DASHBOARD / MENU PRINCIPAL (LOBBY - ROXO BEM CLARINHO)
+        --------------------------------------------------------------------------- */
+        .dashboard-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 0 10px;
+        }
+
+        .dashboard-header h1 {
+            font-size: 2.2rem;
+            color: #3b225c; /* Tom Lavanda Escuro */
+            font-weight: 800;
+            margin-bottom: 12px;
+            letter-spacing: -1px;
+            line-height: 1.2;
+        }
+
+        .dashboard-header p {
+            font-size: 1.05rem;
+            color: #333333;
+            max-width: 750px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+
+        .grid-dashboard {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .dash-card {
+            border: 2px solid #C2CDFF;
+            border-radius: 20px;
+            padding: 30px 20px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(194, 205, 255, 0.25);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+            background: #ffffff; /* Cartões brancos para contrastar com o fundo roxo claro */
+        }
+
+        .dash-card:hover, .dash-card:active {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(194, 205, 255, 0.5);
+            background: rgba(194, 205, 255, 0.15);
+        }
+
+        .dash-card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            color: #1a1a1a;
+        }
+
+        .dash-card p {
+            font-size: 0.98rem;
+            color: #333333;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .dash-btn-text {
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #4a317d;
+            margin-top: auto;
+        }
+
+        .highlight-keyword {
+            color: #4a317d !important;
+            font-weight: bold;
+        }
+
+        /* ------------------------------------------------------------------------
+           ESTILOS DAS PÁGINAS DE CONTEÚDO (FUNDO BRANCO SEGURO)
+        --------------------------------------------------------------------------- */
+        .site-container {
+            background: #ffffff;
+            border: 2px solid #C2CDFF;
+            border-radius: 24px;
+            padding: 25px 15px;
+            box-shadow: 0 10px 30px rgba(194, 205, 255, 0.1);
+        }
+
+        .btn-voltar {
+            display: inline-flex;
+            align-items: center;
+            padding: 10px 22px;
+            background: #ffffff;
+            border: 2px solid #C2CDFF;
+            color: #4a317d;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            text-decoration: none;
+            margin-bottom: 25px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-voltar:hover, .btn-voltar:active {
+            background: #C2CDFF;
+            color: #000000;
+        }
+
+        .site-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #C2CDFF;
+            color: #1a1a1a;
+            line-height: 1.3;
+        }
+
+        .section-subtitle {
+            font-size: 1.3rem;
+            color: #3b225c;
+            margin: 30px 0 12px 0;
+            font-weight: 700;
+        }
+
+        .journalistic-p {
+            font-size: 1.05rem;
+            line-height: 1.75;
+            color: #000000;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        /* QUADROS DE DESTAQUE DESVANECIDOS */
+        .faded-panel {
+            padding: 20px 15px;
+            border-radius: 16px;
+            margin: 30px 0;
+            border-left: 6px solid #4a317d;
+            line-height: 1.7;
+            background: rgba(194, 205, 255, 0.25);
+            color: #000000;
+        }
+
+        .faded-panel h4 {
+            font-size: 1.15rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+            color: #3b225c;
+        }
+
+        .faded-panel p {
+            font-style: italic;
+            font-size: 1rem;
+        }
+
+        /* BLOCOS DE INFORMAÇÕES EXTRAS */
+        .info-sections-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .info-block {
+            background: #ffffff;
+            border: 2px solid #C2CDFF;
+            padding: 20px;
+            border-radius: 16px;
+        }
+
+        .info-block h3 {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+            color: #3b225c;
+        }
+
+        .info-block ul {
+            padding-left: 18px;
+        }
+
+        .info-block li {
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 8px;
+            color: #000000;
+        }
+
+        /* SEÇÃO DE REFERÊNCIAS BIBLIOGRÁFICAS */
+        .references-section {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px dashed #C2CDFF;
+        }
+
+        .references-section h5 {
+            font-size: 1.1rem;
+            color: #4a317d;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .references-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .references-list li {
+            font-size: 0.88rem;
+            line-height: 1.5;
+            color: #333333;
+            margin-bottom: 10px;
+            text-align: left;
+            word-wrap: break-word;
+        }
+
+        /* ------------------------------------------------------------------------
+           ESTILOS DO QUIZ INTERATIVO COM EXPLICATIVO (POR QUÊ?)
+        --------------------------------------------------------------------------- */
+        .quiz-card {
+            background: #ffffff;
+            padding: 25px 15px;
+            border-radius: 20px;
+            margin-top: 20px;
+            border: 2px solid #C2CDFF;
+        }
+
+        .quiz-question {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+            color: #3b225c;
+            line-height: 1.4;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-btn {
+            padding: 14px 16px;
+            border: 2px solid #C2CDFF;
+            border-radius: 12px;
+            background: #ffffff;
+            text-align: left;
+            font-size: 1rem;
+            cursor: pointer;
+            color: #000000;
+            line-height: 1.4;
+            transition: all 0.2s ease;
+        }
+
+        .option-btn:hover, .option-btn:active {
+            background: rgba(194, 205, 255, 0.2);
+            border-color: #4a317d;
+        }
+
+        .option-btn.correct {
+            background: #d1fae5;
+            border-color: #10b981;
+            color: #065f46;
+            font-weight: 600;
+        }
+
+        .option-btn.wrong {
+            background: #fee2e2;
+            border-color: #ef4444;
+            color: #991b1b;
+        }
+
+        /* Painel Explicativo Extra (Botão Por quê?) */
+        .explanation-panel {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fcfbff;
+            border: 2px dashed #C2CDFF;
+            border-radius: 12px;
+            color: #000000;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .explanation-panel strong {
+            color: #4a317d;
+        }
+
+        .quiz-action-container {
+            display: flex;
+            width: 100%;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .quiz-nav-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+            margin-top: 25px;
+        }
+
+        .quiz-score {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #333333;
+        }
+
+        .next-btn, .why-btn {
+            width: 100%;
+            text-align: center;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .next-btn {
+            background: #4a317d;
+            color: white;
+        }
+
+        .next-btn:hover { background: #3b225c; }
+
+        .why-btn {
+            background: #ffffff;
+            color: #4a317d;
+            border: 2px solid #C2CDFF;
+        }
+
+        .why-btn:hover {
+            background: rgba(194, 205, 255, 0.2);
+        }
+
+        /* RODAPÉ */
+        footer {
+            margin-top: auto;
+            width: 100%;
+            text-align: center;
+            padding: 30px 10px 10px 10px;
+            border-top: 2px solid #C2CDFF;
+            font-size: 0.85rem;
+            color: #333333;
+            line-height: 1.5;
+        }
+
+        /* =========================================================================
+           MEDIA QUERIES - ADAPTAÇÃO PARA MONITORES E TELAS MAIORES (TABLET/PC)
+           ========================================================================= */
+        @media (min-width: 768px) {
+            body { padding: 30px; }
+            .wrapper { padding: 20px; }
+            
+            .dashboard-header h1 { font-size: 3rem; }
+            .grid-dashboard { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+            
+            .site-container { padding: 50px; }
+            .site-title { font-size: 2.8rem; }
+            
+            .info-sections-grid { grid-template-columns: repeat(2, 1fr); }
+            
+            .quiz-card { padding: 40px; }
+            .quiz-question { font-size: 1.3rem; }
+            .quiz-nav-panel { flex-direction: row; justify-content: space-between; }
+            .quiz-action-container { width: auto; }
+            .next-btn, .why-btn { width: auto; padding: 12px 25px; }
+        }
+    </style>
+</head>
+<body class="lobby-bg"> 
+
+    <div class="wrapper">
+        
+        <!-- =========================================================================
+             TELA DE DASHBOARD PRINCIPAL (LOBBY)
+             ========================================================================= -->
+        <div id="page-dashboard" class="page active">
+            <header class="dashboard-header">
+                <h1>Espelho da Mente</h1>
+                <p>Uma plataforma investigativa dedicada à desmistificação dos transtornos alimentares sob uma perspectiva técnica, social e clínica.</p>
+            </header>
+
+            <div class="grid-dashboard">
+                <!-- Card Anorexia -->
+                <div class="dash-card" onclick="changePage('page-anorexia')">
+                    <div>
+                        <h2><span class="highlight-keyword">Anorexia</span> Nervosa</h2>
+                        <p>Explore o dossiê detalhado sobre os impactos da privação extrema, os subtipos clínicos, a alteração das funções cerebrais e o histórico clínico do transtorno.</p>
+                    </div>
+                    <span class="dash-btn-text">Acessar &rarr;</span>
+                </div>
+
+                <!-- Card Bulimia -->
+                <div class="dash-card" onclick="changePage('page-bulimia')">
+                    <div>
+                        <h2><span class="highlight-keyword">Bulimia</span> Nervosa</h2>
+                        <p>Acesse o estudo aprofundado a respeito das dinâmicas de compulsão, reações gástricas severas, perda de saciedade e táticas de identificação.</p>
+                    </div>
+                    <span class="dash-btn-text">Acessar &rarr;</span>
+                </div>
+
+                <!-- Card Quiz -->
+                <div class="dash-card" onclick="changePage('page-quiz')">
+                    <div>
+                        <h2><span class="highlight-keyword">Quiz</span> de Diagnóstico</h2>
+                        <p>Participe do teste avaliativo composto por perguntas estritamente baseadas nos dados jornalísticos fornecidos pela plataforma.</p>
+                    </div>
+                    <span class="dash-btn-text">Acessar &rarr;</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- =========================================================================
+             TELA: PORTAL DA ANOREXIA NERVOSA
+             ========================================================================= -->
+        <div id="page-anorexia" class="page">
+            <div class="site-container">
+                <button class="btn-voltar" onclick="changePage('page-dashboard')">&#8592; Retornar</button>
+                <h1 class="site-title"><span class="highlight-keyword">Anorexia</span> Nervosa: O Vazio Psíquico e Fisiológico</h1>
+
+                <p class="journalistic-p">
+                    A perda drástica de peso corpóreo e o enfraquecimento visível do tônus muscular são apenas ramificações de uma engrenagem que se origina na mente. **O que é** a <span class="highlight-keyword">anorexia</span> nervosa? Clinicamente, trata-se de um distúrbio psiquiátrico de alta complexidade estruturado sobre uma **restrição dietética severa**, um pânico fóbico e paralisante do ganho ponderal de peso e uma permanente **distorção cognitiva da imagem corporal**. Sob o efeito dessa distorção, o indivíduo é incapaz de perceber seu estado real de desnutrição, enxergando excesso de peso onde há severa escassez de tecido adiposo.
+                </p>
+
+                <h3 class="section-subtitle">Subtipos Clínicos e Diferenciação</h3>
+                <p class="journalistic-p">
+                    Um erro conceitual comum é categorizar a anorexia apenas como o ato de não comer. O Manual DSM-5 divide o transtorno inequivocamente em dois subtipos principais: o **Subtipo Restritivo**, caracterizado por perda de peso obtida estritamente por meio de dietas, jejuns e exercícios físicos excessivos; e o **Subtipo Purgativo/Compulsivo**, no qual o indivíduo, mesmo apresentando peso corporal perigosamente baixo, recorre a episódios de compulsão seguidos por purgações (vômitos, laxantes). O fator determinante para o diagnóstico da anorexia, independente do subtipo, permanece sendo a recusa em manter o peso corporal mínimo normal associada ao emagrecimento crítico.
+                </p>
+
+                <h3 class="section-subtitle">Mecanismos Neurobiológicos Latentes</h3>
+                <p class="journalistic-p">
+                    Investigações médicas recentes apontam que a <span class="highlight-keyword">anorexia</span> possui fortes componentes **neurobiológicos**. A privação contínua de nutrientes altera a química cerebral, impactando diretamente os neurotransmissores responsáveis pela regulação da ansiedade, o que prende o paciente em um ciclo obsessivo de controle calórico. O ato de recusar o alimento deixa de ser uma escolha consciente e passa a funcionar como uma barreira química contra pressões externas, traumas latentes e **exigências culturais modernas** imposas pelas redes sociais. Evidências por imagem demonstram alterações no funcionamento do córtex insular, área responsável pela interocepção, o que justifica a falha em reconhecer os sinais internos de fome severa.
+                </p>
+
+                <!-- Quadro Desvanecido de Exemplo -->
+                <div class="faded-panel">
+                    <h4>Estudo Comportamental: Os Rituais Ocultos do Isolamento</h4>
+                    <p>"A rotina doméstica de um paciente com anorexia revela táticas meticulosas para camuflar a ausência de ingestão de alimentos. O indivíduo adota o comportamento de fatiar uma pequena porção em pedaços microscópicos, movimentando-os repetidamente pelas extremidades do prato para simular consumo. Outro padrão central é o desenvolvimento de respostas prontas e automáticas, como afirmar categoricamente que 'já realizou a refeição na rua', reduzindo de forma drástica os momentos de convívio familiar."</p>
+                </div>
+
+                <h3 class="section-subtitle">Efeitos Sistêmicos Crônicos</h3>
+                <p class="journalistic-p">
+                    A prazo longo, a resposta adaptativa da biologia humana à subnutrição crônica se torna alarmante. Visando poupar a escassa energia restante, o cérebro desacelera o ritmo cardíaco (gerando bradicardia) e reduz a temperatura basal. Para compensar a perda de isolamento térmico natural, o corpo inicia a produção de **lanugem** — uma camada de pelos extremamente finos e macios que recobre as costas e os braços. Adicionalmente, ocorre a interrupção hormonal do ciclo menstrual (**amenorreia**) e uma rápida degradação da densidade óssea, expondo jovens a fraturas comparáveis às de indivíduos na terceira idade.
+                </p>
+
+                <!-- Informações Expandidas -->
+                <div class="info-sections-grid">
+                    <div class="info-block">
+                        <h3>Perfil Epidemiológico</h3>
+                        <ul>
+                            <li>**Grupo Vulnerável:** Apresenta maior prevalência em adolescentes e jovens adultas, com idade entre 12 e 25 anos. Contudo, diagnósticos na infância e no público masculino registram crescimento estatístico.</li>
+                            <li>**Fator de Risco:** Apresenta a maior taxa de letalidade entre as doenças psiquiátricas, decorrente tanto de paradas cardíacas quanto de quadros depressivos graves que culminam em suicídio.</li>
+                        </ul>
+                    </div>
+                    <div class="info-block">
+                        <h3>Fases da Intervenção Clínica</h3>
+                        <ul>
+                            <li>**Renutrição Monitorada:** O restabelecimento nutricional precisa ser lento e preciso para evitar a Síndrome de Realimentação, um colapso metabólico gerado pela introdução súbita de energia.</li>
+                            <li>**Abordagem Psoterapêutica:** O foco se concentra na Terapia Cognitivo-Comportamental (TCC) para desconstruir a rigidez de pensamento e os ideais distorcidos de valor pessoal.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="references-section">
+                    <h5>Referências Bibliográficas</h5>
+                    <ul class="references-list">
+                        <li>AMERICAN PSYCHIATRIC ASSOCIATION (APA). Manual Diagnóstico e Estatístico de Transtornos Mentais: DSM-5. 5. ed. Arlington: American Psychiatric Publishing, 2013.</li>
+                        <li>ORGANIZAÇÃO MUNDIAL DA SAÚDE (OMS). Classificação Estatística Internacional de Doenças e Problemas Relacionados à Saúde (CID-11). Genebra: OMS, 2022.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- =========================================================================
+             TELA: PORTAL DA BULIMIA NERVOSA
+             ========================================================================= -->
+        <div id="page-bulimia" class="page">
+            <div class="site-container">
+                <button class="btn-voltar" onclick="changePage('page-dashboard')">&#8592; Retornar</button>
+                <h1 class="site-title"><span class="highlight-keyword">Bulimia</span> Nervosa: A Prisão Invisível do Impulso</h1>
+
+                <p class="journalistic-p">
+                    Ao contrário da anorexia, na qual as mudanças físicas evidentes alertam os familiares, a <span class="highlight-keyword">bulimia</span> nervosa opera sob a cortina da normalidade. **O que é** a <span class="highlight-keyword">bulimia</span> nervosa? Trata-se de um grave distúrbio alimentar caracterizado por **episódios recorrentes de compulsão alimentar aguda, seguidos pela adoção de táticas compensatórias inadequadas** e violentas, acionadas como uma tentativa desesperada de neutralizar a culpa esmagadora pela perda de controle. Os pacientes costumam manter o peso em faixas normais ou leves sobrepesos, tornando a patologia imperceptível aos olhos desatentos.
+                </p>
+
+                <h3 class="section-subtitle">O Ciclo do Descontrole e Perda de Saciedade</h3>
+                <p class="journalistic-p">
+                    A dinâmica do episódio de compulsão não responde a um estímulo biológico de fome. Trata-se de uma descarga emocional incontrolável, frequentemente engatada por crises de ansiedade, solidão crônica ou frustrações cotidianas. Em um curto espaço de tempo, o indivíduo consome quantidades massivas de alimentos hipercalóricos em segredo absoluto, sem exercer moderação ou experimentar prazer gustativo real. Estudos clínicos mostram que a repetição desses episódios expande e desregula os mecanorrecetores das paredes estomacais, fazendo com que o paciente perca gradativamente a percepção biológica de saciedade, perpetuando a severidade das crises compulsivas. Concluído o surto, a mente é invadida por uma vergonha punitiva, forçando o indivíduo a recorrer à **indução do vômito autoinduzido** ou ao uso indiscriminado de **laxantes e diuréticos**.
+                </p>
+
+                <!-- Quadro Desvanecido de Exemplo -->
+                <div class="faded-panel">
+                    <h4>Mecânica Sutil: Identificação dos Sinais Clínicos</h4>
+                    <p>"Identificar a bulimia demanda atenção a pequenos padrões comportamentais cotidianos. O sinal mais comum é o deslocamento imediato e sistemático para o banheiro logo após o encerramento das refeições principais. Fisicamente, profissionais de saúde conseguem diagnosticar o transtorno por meio do Sinal de Russell, caracterizado por calosidades e pequenas cicatrizes no dorso das mãos, provocadas pelo atrito contínuo com os dentes incisivos durante os episódios repetidos de purgação."</p>
+                </div>
+
+                <h3 class="section-subtitle">Degradação Fisiológica e Refluxo Crônico</h3>
+                <p class="journalistic-p">
+                    As consequências médicas do tráfego recorrente de fluidos estomacais pela via aérea superior são devastadoras. O contato frequente com o ácido clorídrico causa a **erosão severa do esmalte dentário**, dores crônicas na garganta e uma inflamação acentuada nas glândulas salivares parótidas, conferindo um formato visivelmente arredondado às bochechas do paciente. Além disso, o esfíncter esofágico inferior perde sua tonicidade protetora, desenvolvendo um quadro severo de refluxo gastroesofágico crônico e esofagite erosiva. No entanto, o risco letal mais grave provém da desidratação celular crônica que causa a perda massiva de eletrólitos essenciais, como o **potássio**, predispondo o sistema circulatório a arritmias severas e infartos agudos espontâneos.
+                </p>
+
+                <!-- Informações Expandidas -->
+                <div class="info-sections-grid">
+                    <div class="info-block">
+                        <h3>Gatilhos Emocionais e Psicossociais</h3>
+                        <ul>
+                            <li>**O Efeito Sanfona:** O histórico de restrições severas ou dietas milagrosas desregula os hormônios da saciedade, preparando o terreno biológico para o disparo de surtos compulsivos futuros.</li>
+                            <li>**Instabilidade Afetiva:** A incapacidade crônica de digerir estresse psicológico faz com que a comida seja usada temporariamente como anestésico emocional.</li>
+                        </ul>
+                    </div>
+                    <div class="info-block">
+                        <h3>Estratégias de Reabilitação</h3>
+                        <ul>
+                            <li>**Automobilização:** Implementação do diário alimentar terapêutico, onde o paciente anota o contexto e as emoções que precedem a vontade de purgar, quebrando a resposta automática do ciclo.</li>
+                            <li>**Tratamento Farmacológico:** Em diversos cenários clínicos, psiquiatras prescrevem medicações inibidoras seletivas para regular a recaptação de serotonina, auxiliando na redução das compulsões.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="references-section">
+                    <h5>Referências Bibliográficas</h5>
+                    <ul class="references-list">
+                        <li>CORDÁS, Táki A. Transtornos alimentares: classificação e diagnóstico. Revista de Psiquiatria Clínica, São Paulo, v. 31, n. 4, p. 154-157, 2004.</li>
+                        <li>FAIRBURN, Christopher G. Cognitive Behavior Therapy and Eating Disorders. Nova York: Guilford Press, 2008.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- =========================================================================
+             TELA: QUIZ DE CONSCIENTIZAÇÃO (SISTEMA DINÂMICO DE QUESTÕES)
+             ========================================================================= -->
+        <div id="page-quiz" class="page">
+            <div class="site-container">
+                <button class="btn-voltar" onclick="changePage('page-dashboard')">&#8592; Retornar</button>
+                <h1 class="site-title">Quiz Técnico de Percepção</h1>
+                
+                <div class="quiz-card">
+                    <div id="quiz-box">
+                        <!-- Conteúdo do quiz via JS -->
+                    </div>
+                    
+                    <!-- Painel para explicação do botão "Por que?" -->
+                    <div class="explanation-panel" id="quiz-explanation-box"></div>
+
+                    <div class="quiz-nav-panel">
+                        <span class="quiz-score" id="quiz-progress">Pergunta 1 de 7</span>
+                        <div class="quiz-action-container">
+                            <button class="why-btn" id="quiz-why-btn" onclick="toggleExplanation()" style="display:none;">Por quê?</button>
+                            <button class="next-btn" id="quiz-next-btn" onclick="nextQuestion()" style="display:none;">Próxima Pergunta</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RODAPÉ -->
+        <footer>
+            <p><strong>Portal Informativo de Saúde Pública.</strong> O material exibido possui natureza estritamente pedagógica e acadêmica. Transtornos alimentares possuem tratamento clínico estruturado. Busque apoio especializado em sua região.</p>
+        </footer>
+
+    </div>
+
+    <!-- =========================================================================
+         LÓGICA JAVASCRIPT: CONTROLE, ACERVO ROTATIVO E JUSTIFICATIVA DO QUIZ
+         ========================================================================= -->
+    <script>
+        // 1. CONTROLE SPA
+        function changePage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            const bodyElement = document.body;
+            if (pageId === 'page-dashboard') {
+                bodyElement.classList.add('lobby-bg');
+            } else {
+                bodyElement.classList.remove('lobby-bg');
+            }
+
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if(pageId === 'page-quiz') {
+                initQuiz();
+            }
+        }
+
+        // 2. ACERVO EXPANDIDO DE QUESTÕES (Para variação randômica)
+        const totalAcervoQuiz = [
+            {
+                q: "Qual definição clínica o texto atribui à Anorexia Nervosa?",
+                options: [
+                    "Uma falha nutricional temporária causada por cansaço físico extremo.",
+                    "Uma patologia psiquiátrica de alta letalidade, com restrição dietética severa, medo de engordar e distorção cognitiva da imagem corporal.",
+                    "Um hábito alimentar focado estritamente no consumo de frutas cítricas."
+                ],
+                correct: 1,
+                why: "Conforme o parágrafo inicial do portal, a Anorexia é definida clinicamente como um distúrbio psiquiátrico complexo baseado em restrição dietética severa, fobia de ganhar peso e distorção severa da imagem corporal."
+            },
+            {
+                q: "Investigações médicas recentes apontam que a anorexia possui fortes componentes de qual natureza?",
+                options: [
+                    "Neurobiológicos, onde a falta de nutrientes altera a química cerebral.",
+                    "Exclusivamente alérgicos, causados por intolerância ao glúten.",
+                    "Derivados apenas de problemas musculares e de postura."
+                ],
+                correct: 0,
+                why: "O texto aponta que a desnutrição mexe na química dos neurotransmissores do cérebro, retroalimentando as obsessões calóricas e alterando o córtex insular."
+            },
+            {
+                q: "Como o manual DSM-5 divide os subtipos clínicos da anorexia?",
+                options: [
+                    "Subtipo Agudo e Subtipo Crônico de absorção de ferro.",
+                    "Subtipo Restritivo (dietas/jejuns) e Subtipo Purgativo/Compulsivo (surtos seguidos de vômito/laxantes).",
+                    "Subtipo Ativo e Subtipo Passivo de queima calórica ao longo do dia."
+                ],
+                correct: 1,
+                why: "A expansão teórica detalha que o DSM-5 divide a anorexia entre quem restringe drasticamente via jejum/exercício e quem, mesmo estando extremamente abaixo do peso, tem episódios compulsivos seguidos por purgação."
+            },
+            {
+                q: "No estudo comportamental da anorexia, qual ritual o texto descreve que o paciente faz à mesa?",
+                options: [
+                    "Consumir alimentos rapidamente para sair logo da cozinha.",
+                    "Fatiar uma pequena porção em pedaços microscópicos, movimentando-os pelas extremidades do prato.",
+                    "Misturar líquidos hipercalóricos em uma única xícara."
+                ],
+                correct: 1,
+                why: "Esse comportamento sutil serve para simular que o paciente está consumindo a comida, espalhando os pedaços pequenos pelo prato para despistar os familiares."
+            },
+            {
+                q: "O que é a 'lanugem' descrita no texto da anorexia nervosa?",
+                options: [
+                    "Uma inflamação dolorosa na região das gengivas e dentes.",
+                    "Uma camada de pelos finos e macios que recobre as costas e os braços para reter o calor térmico.",
+                    "A perda completa de sensibilidade nervosa nas solas dos pés."
+                ],
+                correct: 1,
+                why: "Como o corpo perde a gordura que funciona como isolante térmico e reduz a temperatura basal, o organismo reage criando essa camada de pelos finos para reter o calor remanescente."
+            },
+            {
+                q: "Por que, segundo o texto, a Bulimia Nervosa costuma passar despercebida por familiares?",
+                options: [
+                    "Porque as fortes alterações de peso afastam o paciente das redes sociais.",
+                    "Porque a maioria dos pacientes mantém o peso na faixa da normalidade ou leve sobrepesos, operando sob o segredo.",
+                    "Porque ela não gera nenhuma alteração gastrointestinal palpável."
+                ],
+                correct: 1,
+                why: "Diferente da anorexia onde o emagrecimento é visível e alarmante, a pessoa com bulimia mantém o peso normal ou leve sobrepeso, escondendo os episódios de compulsão e purga."
+            },
+            {
+                q: "O que acontece com os mecanorrecetores estomacais devido aos surtos repetidos de bulimia?",
+                options: [
+                    "Eles se regeneram e aumentam a imunidade estomacal.",
+                    "Eles expandem e são desregulados, fazendo o paciente perder gradativamente a percepção biológica de saciedade.",
+                    "Eles reduzem a acidez gástrica de forma permanente."
+                ],
+                correct: 1,
+                why: "O consumo massivo e rápido de comida expande as paredes do estômago, lesionando esses sensores e impedindo que o cérebro entenda quando o corpo está saciado, agravando as crises."
+            },
+            {
+                q: "O que caracteriza o chamado 'Sinal de Russell' mencionado no texto da bulimia?",
+                options: [
+                    "Inchaço acentuado nas articulações dos joelhos.",
+                    "Calosidades e pequenas cicatrizes no dorso das mãos provocadas pelo atrito contínuo com os dentes incisivos durante a indução do vômito.",
+                    "Manchas amareladas na face devido à falência hepática."
+                ],
+                correct: 1,
+                why: "Trata-se de um sinal clínico clássico em que a repetição mecânica de provocar o vômito faz com que os dentes raspem repetidamente na pele da mão, gerando calos permanentes."
+            },
+            {
+                q: "Qual consequência gástrica a bulimia causa ao enfraquecer o esfíncter esofágico inferior?",
+                options: [
+                    "Quadro severo de refluxo gastroesofágico crônico e esofagite erosiva.",
+                    "Aceleração drástica do metabolismo intestinal.",
+                    "Aumento da densidade do esmalte dentário."
+                ],
+                correct: 0,
+                why: "O tráfego repetido do ácido clorídrico destrói a válvula muscular protetora do esôfago, permitindo o retorno constante do conteúdo ácido e causando inflamações corrosivas (esofagite)."
+            },
+            {
+                q: "Qual perda mineral específica no organismo do bulímico pode induzir arritmias e infartos cardíacos?",
+                options: [
+                    "A ausência crônica de ferro e zinco.",
+                    "A perda massiva de eletrólitos essenciais, como o potássio, decorrente da desidratação da purgação.",
+                    "A redução dos níveis de flúor e oxigênio molecular."
+                ],
+                correct: 1,
+                why: "A eliminação violenta de líquidos retira o potássio do corpo. Esse mineral é vital para a condução elétrica do coração; sua ausência causa paradas e arritmias fulminantes."
+            }
+        ];
+
+        let quizRodadaAtiva = [];
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let answered = false;
+
+        // Inicializa escolhendo 7 questões aleatórias do acervo
+        function initQuiz() {
+            // Sorteador/Embaralhador (Fisher-Yates)
+            let embaralhado = [...totalAcervoQuiz].sort(() => 0.5 - Math.random());
+            quizRodadaAtiva = embaralhado.slice(0, 7); // Pega apenas 7
+
+            currentQuestionIndex = 0;
+            score = 0;
+            showQuestion();
+        }
+
+        function showQuestion() {
+            answered = false;
+            document.getElementById('quiz-next-btn').style.display = 'none';
+            document.getElementById('quiz-why-btn').style.display = 'none';
+            
+            const explanationBox = document.getElementById('quiz-explanation-box');
+            explanationBox.style.display = 'none';
+            explanationBox.innerHTML = '';
+            
+            const currentQuestion = quizRodadaAtiva[currentQuestionIndex];
+            document.getElementById('quiz-progress').textContent = `Pergunta ${currentQuestionIndex + 1} de 7 (Acertos: ${score})`;
+
+            let quizHtml = `<div class="quiz-question">${currentQuestion.q}</div><div class="quiz-options">`;
+            
+            currentQuestion.options.forEach((option, index) => {
+                quizHtml += `<button class="option-btn" onclick="selectOption(this, ${index})">${option}</button>`;
+            });
+            
+            quizHtml += `</div>`;
+            document.getElementById('quiz-box').innerHTML = quizHtml;
+        }
+
+        function selectOption(btnElement, selectedIndex) {
+            if(answered) return;
+            answered = true;
+
+            const currentQuestion = quizRodadaAtiva[currentQuestionIndex];
+            const correctIndex = currentQuestion.correct;
+            const optionsButtons = document.querySelectorAll('.option-btn');
+
+            if(selectedIndex === correctIndex) {
+                btnElement.classList.add('correct');
+                score++;
+            } else {
+                btnElement.classList.add('wrong');
+                optionsButtons[correctIndex].classList.add('correct');
+            }
+
+            // Injeta a justificativa no painel explicativo occulto
+            document.getElementById('quiz-explanation-box').innerHTML = `<strong>Justificativa Científica:</strong> ${currentQuestion.why}`;
+
+            document.getElementById('quiz-progress').textContent = `Pergunta ${currentQuestionIndex + 1} de 7 (Acertos: ${score})`;
+            
+            // Exibe os botões de ação pós-resposta
+            document.getElementById('quiz-next-btn').style.display = 'block';
+            document.getElementById('quiz-why-btn').style.display = 'block';
+        }
+
+        // Função para abrir/fechar a explicação ao clicar em "Por quê?"
+        function toggleExplanation() {
+            const expBox = document.getElementById('quiz-explanation-box');
+            if (expBox.style.display === 'none' || expBox.style.display === '') {
+                expBox.style.display = 'block';
+            } else {
+                expBox.style.display = 'none';
+            }
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if(currentQuestionIndex < 7) {
+                showQuestion();
+            } else {
+                document.getElementById('quiz-progress').textContent = "Quiz Concluído!";
+                document.getElementById('quiz-next-btn').style.display = 'none';
+                document.getElementById('quiz-why-btn').style.display = 'none';
+                document.getElementById('quiz-explanation-box').style.display = 'none';
+                
+                document.getElementById('quiz-box').innerHTML = `
+                    <div class="quiz-question" style="text-align:center;">Resultado Final do Teste Técnico</div>
+                    <p style="font-size:1.2rem; text-align:center; margin-bottom:20px;">Você alcançou <strong>${score}</strong> de <strong>7</strong> acertos.</p>
+                    <p style="text-align:center; color:#4a317d; font-style:italic;">Avaliação concluída com sucesso com base nas informações atualizadas do portal.</p>
+                    <button class="next-btn" style="width:200px; margin:20px auto 0 auto; display:block;" onclick="initQuiz()">Refazer Novo Quiz</button>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
