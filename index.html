@@ -18,8 +18,9 @@
 
         body {
             min-height: 100vh;
-            background: #ffffff;
-            color: #000000;
+            background: #ffffff !important; /* Força o fundo branco inicial */
+            color: #000000 !important;    /* Força o texto preto inicial */
+            color-scheme: light;           /* Impede modo escuro forçado em celulares */
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -29,7 +30,7 @@
 
         /* Classe dinâmica para aplicar o Roxo Clarinho apenas no Lobby */
         body.lobby-bg {
-            background: #f6f5ff; 
+            background: #f6f5ff !important; 
         }
 
         .wrapper {
@@ -656,7 +657,7 @@
             }
         }
 
-        // 2. ACERVO COMPLETO DE QUESTÕES (Evitando aspas duplas quebradas ou termos reservados)
+        // 2. ACERVO COMPLETO DE QUESTÕES (Evitando aspas duplas quebradas)
         var totalAcervoQuiz = [
             {
                 q: "Qual definição clínica o texto atribui à Anorexia Nervosa?",
@@ -766,7 +767,6 @@
         var answered = false;
 
         function initQuiz() {
-            // Sorteador dinâmico seguro
             var embaralhado = totalAcervoQuiz.slice().sort(function() { return 0.5 - Math.random(); });
             quizRodadaAtiva = embaralhado.slice(0, 7);
 
